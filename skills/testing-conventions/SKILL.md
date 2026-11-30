@@ -1,9 +1,9 @@
 ---
-name: test-composition
+name: testing-conventions
 description: Write, review, and run software tests. Use when choosing test coverage or adding regression tests.
 ---
 
-# Details
+# Testing conventions
 
 1. **Use the existing test setup.** Check nearby tests and documented commands for the runner, file placement, naming, and fixture conventions.
 2. **Choose the smallest test that exercises the behavior.** Use unit tests for isolated logic, integration tests for behavior that depends on components working together, and end-to-end tests for critical user flows.

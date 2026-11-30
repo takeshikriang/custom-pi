@@ -30,7 +30,7 @@ skills=("$PWD"/skills/*)
 Optional: to link only specific skills, replace the `skills=` line before running the block, for example:
 
 ```bash
-skills=("$PWD/skills/astro-action-composition" "$PWD/skills/test-composition")
+skills=("$PWD/skills/astro-action-composition" "$PWD/skills/testing-conventions")
 ```
 
 Existing paths are left untouched. Restart your agent in the target project to load the skills. In Pi, you can run `/reload` instead.
