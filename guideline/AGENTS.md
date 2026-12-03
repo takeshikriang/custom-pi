@@ -4,7 +4,7 @@ Version: 2026-12-03
 ## Standard Rules
 
 - Always ask for clarification when the user’s instructions are ambiguous or unclear.
-- Always ask when resolving ambiguity would materially change the outcome or when a decision is destructive, irreversible, or security-sensitive.
+- Always ask for permission when a decision is destructive, irreversible, or security-sensitive.
 - Always keep it simple stupid (KISS) and do not repeat yourself (DRY).
 - Never add comments or docs unless the user explicitly instructs it.
 
