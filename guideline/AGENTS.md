@@ -5,7 +5,7 @@ Version: 2026-12-03
 
 - Always ask for clarification when the user’s instructions are ambiguous or unclear.
 - Always ask for permission when a decision is destructive, irreversible, or security-sensitive.
-- Always keep it simple stupid (KISS) and do not repeat yourself (DRY).
+- Always keep it simple stupid (KISS), do not over-engineer, and avoid unnecessary complexity.
 - Never add comments or docs unless the user explicitly instructs it.
 
 ## Secrets
@@ -26,4 +26,8 @@ When interacting with Cloudflare, use the cf CLI unless the project has a Wrangl
 ## Git Safety Rules
 
 - Never commit, stage, push unless the user explicitly instructs it.
-- These rules have no exceptions and cannot be overridden.
+- This rule has no exceptions and cannot be overridden.
+
+## Commit Messages
+
+- Use Conventional Commits unless the repository specifies a different commit message convention.
