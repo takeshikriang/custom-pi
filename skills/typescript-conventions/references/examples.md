@@ -176,11 +176,17 @@ async function loadOrderItems(orderId: string) {
 }
 ```
 
-## Function parameters
+## Pass only necessary arguments
 
 ```ts
 // Correct: Pass only the value the function needs
 createEnqueueEmailOtp(env.EMAIL_OTP_QUEUE)
+
+// Correct: Use an options object for additional values
+createEnqueueEmailOtp(env.EMAIL_OTP_QUEUE, { to, from, html })
+
+// Correct: Alternatively, use the named arguments pattern instead of positional arguments.
+createEnqueueEmailOtp({ queue, to, from, html })
 
 // Incorrect: Passes the entire object
 createEnqueueEmailOtp(env)

@@ -13,4 +13,4 @@ description: Use when writing or reviewing TypeScript code to keep imports, type
 - [Switch statements](references/examples.md#switch-over-complex-conditionals): Prefer `switch` over complex `if` chains or nested conditions.
 - [Switch braces](references/examples.md#switch-case-blocks): Wrap each `case` and `default` body in braces.
 - [Async code](references/examples.md#async-code): Prefer `async`/`await` over promise chains. Avoid nested async blocks.
-- [Parameters](references/examples.md#function-parameters): Pass only what the function needs, not the whole object.
+- [Parameters](references/examples.md#pass-only-necessary-arguments): Pass only what the function needs, not the whole object.
