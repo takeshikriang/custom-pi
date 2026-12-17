@@ -60,13 +60,12 @@ Label open questions as blocking or non-blocking. Resolve blocking questions bef
 Show the paths to both files and briefly summarize each. Ask for explicit approval of both current versions, then wait.
 
 ## Phase 4: Implement
-- Implement the approved tasks incrementally.
+- Implement the tasks one by one.
 - Avoid unrelated changes and unnecessary abstractions.
 - Add or update relevant tests as part of each task. Run the task's verification before checking it off.
 - Update each task's checkbox from `[ ]` to `[x]` in `tasks.md` immediately after completing and verifying it.
 - Leave incomplete or blocked tasks unchecked. If verification cannot run, leave the task unchecked and record why in `tasks.md`.
 - Keep both files updated with approved changes.
-- Ask before deviating from the approved spec or tasks.
 
 ## Phase 5: Verify
 - Validate the completed feature against every acceptance criterion.
