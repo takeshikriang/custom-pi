@@ -8,18 +8,25 @@ Feature: ${@:-[No feature description provided]}
 
 If no feature description is provided, ask for one before proceeding.
 
-Workflow Rules:
+## Rules
 
-- Use clear, concise language in `specs.md`, `tasks.md`, and their review summaries so the user can understand them quickly.
+General rules:
+
+- Use clear, concise, plain language in all output, including `specs.md` and `tasks.md`.
+- Lead with what matters and avoid unnecessary jargon.
+- Prefer short bullet points over long paragraphs.
+- Never read any environment variables or env files.
+
+Workflow rules:
+
 - During Phases 1–3, `specs.md` and `tasks.md` are the only repository files you may create or modify.
 - After presenting both files in Phase 3, stop and wait for explicit approval of their current versions before starting Phases 4–5.
 - If the user requests changes, revise the affected files either `specs.md` or `tasks.md`, present both again, and wait for approval.
 
-Subagents Rules:
+Subagents rules:
 
 - The `scout` and `planner` are read-only and must not create or modify files.
-- Never read any environment variables or env files.
-- The main agent validates findings and maintains both feature files.
+- The main agent maintains both feature files.
 - If a required subagent is unavailable, say which one and ask whether to continue without it.
 - Do not substitute or skip a required subagent without explicit user permission.
 - Skip subagents and use the main agent only if the user explicitly requests it.
@@ -34,11 +41,8 @@ Subagents Rules:
 ## Phase 2: Plan
 
 - Use `scout` to explore the existing codebase and gather relevant technical context.
-- Then use `planner` to draft the technical plan and implementation tasks from the requirements and `scout` findings.
-- Inspect the existing codebase.
-- Follow existing architecture, conventions, and coding patterns.
-- Propose a technical implementation plan.
-- Break the plan into small, ordered, testable tasks.
+- Then use `planner` to draft the technical plan and break it into small, ordered, testable tasks based on the requirements and `scout` findings.
+- The main agent verifies key findings and checks that the plan follows existing architecture and coding conventions.
 
 ## Phase 3: Review
 Create `.feats/<YYYY-MM-DD>-<feature-name>/` relative to the root of the working project, using today's date and a short, hyphenated feature name. Create `specs.md` and `tasks.md` inside it.
@@ -60,6 +64,8 @@ Label open questions as blocking or non-blocking. Resolve blocking questions bef
 Show the paths to both files and briefly summarize each. Ask for explicit approval of both current versions, then wait.
 
 ## Phase 4: Implement
+
+- Run `worker` -> `reviewer` loop for Phase 4 as a whole up to 3 rounds. Stop early on approval.
 - Implement the tasks one by one.
 - Avoid unrelated changes and unnecessary abstractions.
 - Add or update relevant tests as part of each task. Run the task's verification before checking it off.
@@ -68,6 +74,7 @@ Show the paths to both files and briefly summarize each. Ask for explicit approv
 - Keep both files updated with approved changes.
 
 ## Phase 5: Verify
+
 - Validate the completed feature against every acceptance criterion.
 - Run the relevant regression tests.
 - Review all checkboxes in `tasks.md` and ensure they accurately reflect the implementation status.
