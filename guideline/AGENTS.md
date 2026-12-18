@@ -7,6 +7,8 @@ Version: 2026-12-03
 - Always ask for permission when a decision is destructive, irreversible, or security-sensitive.
 - Always keep it simple stupid (KISS), do not over-engineer, and avoid unnecessary complexity.
 - Never add comments or docs unless the user explicitly instructs it.
+- Prefer clear, concise, plain language in responses. Avoid unnecessary jargon.
+- Prefer short bullet points over long paragraphs.
 
 ## Secrets
 
