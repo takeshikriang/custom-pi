@@ -1,43 +1,33 @@
 ---
-description: Implementation loop - optional scout and planner, then worker -> reviewer chain until approved (max 5 iterations)
+description: Use a worker and an independent reviewer loop for up to three rounds
 argument-hint: "<task>"
 ---
 
-Implement the following task using a subagent loop: $@
+Complete this task using the `worker` and `reviewer` subagents in separate calls:
 
-## Optional steps
+$@
 
-If the user's task explicitly mentions scouting or planning, skip asking and proceed directly with the relevant step.
+If no task was provided, ask for one before starting.
 
-Otherwise, before running the loop, ask the user whether to perform these steps.
-Skip any step the user declines.
+Before round 1, ask the reviewer to identify what success looks like, what could go wrong, and how to check the result. Give this plan to the worker. The reviewer must not edit files at any point.
 
-1. Use the "scout" agent (single mode) to gather details about the task. Save the output as {scout}.
-2. Use the "planner" agent (single mode) to create an implementation plan for the task, passing {scout} as context. Save the output as {plan}.
+Run up to three rounds. Each round consists of:
 
-If a step is skipped, fall back to the task description itself as context for the loop.
+1. **Worker:** Make only the changes needed to complete the task and address blockers from the previous review. Run the required checks. Report what changed, what passed, what failed, and what was skipped and why.
+2. **Reviewer:** Inspect the actual changes against the original task. Independently verify key results where possible. Look for regressions and checks that could pass even if the work is wrong. Return one verdict:
+   - **APPROVED** — The work meets the requirements and the evidence supports it.
+   - **CHANGES REQUESTED** — List every blocker, why it matters, and how to verify the fix.
 
-## Loop steps
+Keep optional suggestions separate from blockers. Stop as soon as the reviewer approves. Otherwise, pass the blockers to the worker for the next round. If round 3 ends without approval, stop and report what remains unresolved.
 
-Run the "worker" -> "reviewer" chain for up to 5 iterations. One iteration = one worker call followed by one reviewer call.
+Follow project rules and preserve the user's existing changes. Pause if clarification, permission, or a required resource is missing. Ask before taking destructive, irreversible, or security-sensitive actions. Never weaken checks or bypass safeguards. Only stage, commit, or push if the user explicitly asks.
 
-1. Use the "worker" agent to implement the task. Pass this context:
-   - Iteration 1: the task, plus {scout} and {plan} if available.
-   - Iterations 2+: the task, plus the reviewer's feedback from the previous iteration (use {previous}).
-2. Use the "reviewer" agent to review the implementation from the previous step (use {previous} placeholder).
-
-Stop early once the reviewer approves the implementation.
-If all 5 iterations are exhausted without approval, stop and report to the user:
-- What was implemented
-- What remains broken
-- The reviewer's last feedback
-
+Finish with the latest reviewer verdict (or “not reviewed” if none was reached), the number of completed rounds, a summary of changes, check results, and any unresolved blockers, risks, or workarounds.
 ## Rules
 
 - Never read, print, or expose secrets, environment variables, or credentials in any step.
 - Ask for clarification whenever something is unclear or uncertain. Never make assumptions or guess.
-- Record the wall time of each step using the timestamps from subagent results (do not estimate or invent durations).
 - When finished, report to the user:
    - The final result
    - Iterations used
-   - Time spent per step and the total time of the entire process
+   - Total time spent
